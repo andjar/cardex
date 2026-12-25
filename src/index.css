@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f2ea;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efe9dd;
+  --bg-elevated: #fcfaf6;
+  --border-hairline: #e2dacb;
+  --border-strong: #cbbfa9;
+  --text-primary: #18241e;
+  --text-secondary: #4c5b53;
+  --text-muted: #76837b;
+  --accent-felt: #1e4d38;
+  --accent-felt-hover: #163b2a;
+  --accent-felt-soft: #e3efe9;
+  --accent-felt-text: #ffffff;
+  --suit-red: #b8372b;
+  --suit-red-soft: #fbeae8;
+  --accent-brass: #a86f14;
+  --accent-brass-soft: #faf1dc;
+  --status-ok: #1d6b47;
+  --status-ok-bg: #e4f3ec;
+  --status-warn: #9c5d0c;
+  --status-warn-bg: #fdf2df;
+  --shadow-card: 0 1px 2px rgba(24, 36, 30, 0.05), 0 6px 18px -6px rgba(24, 36, 30, 0.07);
+  --shadow-float: 0 12px 32px -8px rgba(24, 36, 30, 0.16), 0 2px 6px rgba(24, 36, 30, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #101815;
+  --bg-surface: #17221e;
+  --bg-subtle: #1e2c27;
+  --bg-elevated: #21312b;
+  --border-hairline: #293b34;
+  --border-strong: #395248;
+  --text-primary: #f2efe8;
+  --text-secondary: #b4c0b9;
+  --text-muted: #7d8d84;
+  --accent-felt: #3f9b6f;
+  --accent-felt-hover: #4eb081;
+  --accent-felt-soft: rgba(63, 155, 111, 0.16);
+  --accent-felt-text: #0c1712;
+  --suit-red: #e4695c;
+  --suit-red-soft: rgba(228, 105, 92, 0.16);
+  --accent-brass: #e4b254;
+  --accent-brass-soft: rgba(228, 178, 84, 0.15);
+  --status-ok: #5bc492;
+  --status-ok-bg: rgba(91, 196, 146, 0.14);
+  --status-warn: #ebb85e;
+  --status-warn-bg: rgba(235, 184, 94, 0.15);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -6px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 16px 38px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  background-image: radial-gradient(
+    ellipse 90% 50% at 50% -10%,
+    var(--accent-felt-soft),
+    transparent 65%
+  );
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Playing-Card Surface */
+.card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card-surface-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border-radius: 12px;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent-felt);
+  color: var(--accent-felt-text);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 100ms ease, opacity 140ms ease;
+  user-select: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-felt-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+  user-select: none;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* Inputs */
+.input-field {
+  width: 100%;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 11px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent-felt);
+  box-shadow: 0 0 0 3px var(--accent-felt-soft);
+}
+
+/* Stepper button for touch score entry */
+.stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 11px;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.stepper-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.stepper-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
